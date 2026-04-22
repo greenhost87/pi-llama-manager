@@ -1,0 +1,25 @@
+# User-editable manifest for pi-llama-manager.
+# One YAML entry per GGUF file in the directory passed via --model-dir.
+#
+# Required fields:
+#   model: relative path to a .gguf file inside --model-dir
+#   ctx-size: non-empty array of integer context sizes
+# Optional fields:
+#   n-gpu-layers, chat-template, jinja, load-on-startup
+#
+# Display names are generated automatically from the filename and ctx-size.
+# Example:
+#   Qwen3-Coder-30B-A3B-Instruct-1M-Q4_K_M.gguf + 32768 -> "Qwen3 Coder 30B 32k"
+
+models:
+  - model: Qwen3-Coder-30B-A3B-Instruct-1M-Q4_K_M.gguf
+    ctx-size: [16384, 65536]
+
+  - model: Bonsai-8B-Q1_0.gguf
+    ctx-size: [32768, 65536]
+
+  - model: Ternary-Bonsai-8B-Q2_0.gguf
+    ctx-size: [32768, 65536]
+
+  - model: Ternary-Bonsai-8B-F16.gguf
+    ctx-size: [32768, 65536]
